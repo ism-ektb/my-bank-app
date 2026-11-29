@@ -18,11 +18,18 @@ import java.util.stream.Collectors;
 
 import static org.springframework.security.config.Customizer.withDefaults;
 
+/**
+ * Конфигурация реактивной безопасности модуля account-app.
+ * Настраивает JWT Resource Server, ролевые разрешения и доступ к API.
+ *
+ * @since 1.0
+ */
 @Configuration
 @EnableWebFluxSecurity
 @EnableReactiveMethodSecurity
 public class SecurityConfig {
 
+    /** Создаёт цепочку безопасности WebFlux. */
     @Bean
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity http) {
         http
@@ -40,6 +47,7 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /** Создаёт конвертер JWT в роли и разрешения. */
     @Bean
     public ReactiveJwtAuthenticationConverter authenticationConverter() {
         ReactiveJwtAuthenticationConverter jwtConverter = new ReactiveJwtAuthenticationConverter();

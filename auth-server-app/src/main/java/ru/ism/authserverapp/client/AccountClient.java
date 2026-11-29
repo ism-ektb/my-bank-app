@@ -10,16 +10,36 @@ import ru.ism.authserverapp.web.RegisterForm;
 
 import java.time.LocalDate;
 
+/**
+ * Клиент REST-сервиса аккаунтов.
+ * Получает данные пользователя для входа и отправляет запросы на регистрацию,
+ * а также преобразует ответы сервиса в доменные объекты Spring Security.
+ *
+ * @since 1.0
+ */
 @Component
 public class AccountClient {
     private final RestClient restClient;
     private final BCryptPasswordEncoder passwordEncoder;
 
+    /**
+     * Создаёт клиент сервиса аккаунтов.
+     *
+     * @param userServiceRestClient настроенный OAuth2-клиент
+     * @param passwordEncoder кодировщик паролей
+     */
     public AccountClient(RestClient userServiceRestClient, BCryptPasswordEncoder passwordEncoder) {
         this.restClient = userServiceRestClient;
         this.passwordEncoder = passwordEncoder;
     }
 
+    /**
+     * Загружает данные пользователя по логину для аутентификации.
+     *
+     * @param login логин пользователя
+     * @return данные пользователя для Spring Security
+     * @throws RuntimeException если пользователь не найден
+     */
     public UserDetails getUserForLogin(String login) {
 
 
@@ -36,6 +56,14 @@ public class AccountClient {
 
     }
 
+    /**
+     * Регистрирует пользователя в сервисе аккаунтов.
+     * Пароль шифруется перед отправкой запроса.
+     *
+     * @param form данные формы регистрации
+     * @throws IllegalArgumentException при ошибке запроса со стороны клиента
+     * @throws IllegalStateException если сервис аккаунтов недоступен
+     */
     public void register(RegisterForm form) {
         restClient.post()
                 .uri("/api/users")
@@ -59,11 +87,18 @@ public class AccountClient {
                 .body(UserResponse.class);
     }
 
+    /** Данные пользователя, полученные от сервиса аккаунтов. */
     public record UserDto(Long id,
                           String name,
                           String login,
                           LocalDate birthDate,
                           String password) {
+        /**
+         * Преобразует DTO пользователя в {@link UserDetails}.
+         *
+         * @param dto данные пользователя
+         * @return объект данных пользователя для Spring Security
+         */
         public static UserDetails from(UserDto dto) {
             return User.withUsername(dto.login)
                     .password(dto.password())
@@ -71,6 +106,7 @@ public class AccountClient {
         }
     }
 
+    /** Запрос регистрации пользователя. */
     public record RegisterRequest(
             String name,
             String login,
@@ -79,6 +115,7 @@ public class AccountClient {
     ) {
     }
 
+    /** Ответ сервиса аккаунтов после регистрации пользователя. */
     public record UserResponse(
             Long id,
             String name,

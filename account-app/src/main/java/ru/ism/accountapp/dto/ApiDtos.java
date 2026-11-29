@@ -9,6 +9,12 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Контейнер DTO-запросов и DTO-ответов REST API модуля account-app.
+ * Nested-record-типы используются для сериализации JSON и валидации входных данных.
+ *
+ * @since 1.0
+ */
 public class ApiDtos {
 
     public record UserCreateRequest(
@@ -34,6 +40,7 @@ public class ApiDtos {
             LocalDateTime createdAt,
             LocalDateTime updatedAt
     ) {
+        /** Преобразует доменную сущность пользователя в DTO ответа. */
         public static UserResponse from(User user) {
             return new UserResponse(
                     user.id(),
@@ -61,6 +68,7 @@ public class ApiDtos {
             LocalDateTime createdAt,
             LocalDateTime updatedAt
     ) {
+        /** Преобразует доменную сущность счёта в DTO ответа. */
         public static AccountResponse from(Account account) {
             return new AccountResponse(
                     account.id(),
@@ -86,6 +94,7 @@ public class ApiDtos {
             String login,
             LocalDate birthDate,
             String password) {
+        /** Преобразует пользователя в данные для сервиса аутентификации. */
         public static UserAuthResponse from(User user) {
             return new UserAuthResponse(
                     user.id(),

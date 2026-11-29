@@ -7,6 +7,12 @@ import ru.ism.authserverapp.validation.MinAge;
 
 import java.time.LocalDate;
 
+/**
+ * Данные, вводимые пользователем при регистрации аккаунта.
+ * Поля класса проверяются Jakarta Bean Validation перед передачей в сервис аккаунтов.
+ *
+ * @since 1.0
+ */
 public class RegisterForm {
 
     @NotBlank(message = "Имя обязательно")
@@ -23,34 +29,42 @@ public class RegisterForm {
     @MinAge(value = 18, message = "Пользователю должно быть не меньше 18 лет")
     private LocalDate birthDate;
 
+    /** @return имя пользователя */
     public String getName() {
         return name;
     }
 
+    /** @param name имя пользователя */
     public void setName(String name) {
         this.name = name;
     }
 
+    /** @return логин пользователя */
     public String getLogin() {
         return login;
     }
 
+    /** @param login логин пользователя */
     public void setLogin(String login) {
         this.login = login;
     }
 
+    /** @return пароль в открытом виде до шифрования */
     public String getPassword() {
         return password;
     }
 
+    /** @param password пароль пользователя */
     public void setPassword(String password) {
         this.password = password;
     }
 
+    /** @return дата рождения пользователя */
     public LocalDate getBirthDate() {
         return birthDate;
     }
 
+    /** @param birthDate дата рождения пользователя */
     public void setBirthDate(LocalDate birthDate) {
         this.birthDate = birthDate;
     }

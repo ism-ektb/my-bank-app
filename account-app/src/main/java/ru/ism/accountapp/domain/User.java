@@ -7,6 +7,19 @@ import org.springframework.data.relational.core.mapping.Table;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * Пользователь банковского приложения.
+ * Отображается на таблицу {@code app_users} через Spring Data R2DBC.
+ *
+ * @param id идентификатор пользователя
+ * @param name имя пользователя
+ * @param login уникальный логин
+ * @param birthDate дата рождения
+ * @param password хешированный пароль
+ * @param createdAt дата и время создания
+ * @param updatedAt дата и время обновления
+ * @since 1.0
+ */
 @Table("app_users")
 public record User(
         @Id Long id,

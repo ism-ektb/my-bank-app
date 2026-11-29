@@ -17,17 +17,37 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
+/**
+ * Сервис бизнес-логики управления банковскими счетами.
+ * Выполняет создание счетов, пополнение, списание, переводы и конвертацию валют
+ * с использованием реактивных репозиториев R2DBC.
+ *
+ * @since 1.0
+ */
 @Service
 public class AccountService {
 
     private final AccountRepository accountRepository;
     private final UserRepository userRepository;
 
+    /**
+     * Создаёт сервис операций со счетами.
+     *
+     * @param accountRepository репозиторий счетов
+     * @param userRepository репозиторий пользователей
+     */
     public AccountService(AccountRepository accountRepository, UserRepository userRepository) {
         this.accountRepository = accountRepository;
         this.userRepository = userRepository;
     }
 
+    /**
+     * Создаёт счёт в указанной валюте для пользователя.
+     *
+     * @param userLogin логин владельца счёта
+     * @param request параметры создаваемого счёта
+     * @return созданный счёт
+     */
     public Mono<AccountResponse> createForUser(String userLogin, AccountCreateRequest request) {
         return userRepository.findByLogin(userLogin)
                 .flatMap(user -> accountRepository.findByUserLogin(userLogin)
@@ -60,6 +80,9 @@ public class AccountService {
                         .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"))));
     }
 
+    /** @param userLogin логин владельца
+     * @param currency валюта удаляемого счёта
+     * @return реактивный результат удаления */
     public Mono<Void> deleteForUser(String userLogin, Currency currency) {
         return userRepository.findByLogin(userLogin)
                 .flatMap(user -> accountRepository.findByUserLogin(userLogin)
@@ -71,17 +94,22 @@ public class AccountService {
                         .flatMap(accountRepository::delete));
     }
 
+    /** @param userLogin логин владельца
+     * @return счёта пользователя */
     public Flux<AccountResponse> findByUserLogin(String userLogin) {
         return accountRepository.findByUserLogin(userLogin)
                 .map(AccountResponse::from);
     }
 
+    /** @param accountId идентификатор счёта
+     * @return найденный счёт */
     public Mono<AccountResponse> getById(Long accountId) {
         return accountRepository.findById(accountId)
                 .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "Account not found")))
                 .map(AccountResponse::from);
     }
 
+    /** Пополняет счёт. @param login логин пользователя @param currency валюта @param sum сумма */
     @Transactional
     public Mono<Void> addBalance(String login, Currency currency, BigDecimal sum) {
         if (sum == null || sum.signum() <= 0) {
@@ -103,6 +131,7 @@ public class AccountService {
                 .then();
     }
 
+    /** Списывает средства со счёта. @param login логин пользователя @param currency валюта @param sum сумма */
     @Transactional
     public Mono<Void> reduceBalance(String login, Currency currency, BigDecimal sum) {
         if (sum == null || sum.signum() <= 0) {
@@ -124,6 +153,7 @@ public class AccountService {
                 .then();
     }
 
+    /** Переводит средства между счётами двух пользователей. */
     @Transactional
     public Mono<Void> transferBalance(
             String fromLogin,
@@ -169,6 +199,7 @@ public class AccountService {
                 .then();
     }
 
+    /** Конвертирует средства одного счёта в другой счёт той же пользователя. */
     @Transactional
     public Mono<Void> convertBalance(
             Currency toCurrency,

@@ -15,15 +15,27 @@ import ru.ism.accountapp.repository.UserRepository;
 
 import java.time.LocalDateTime;
 
+/**
+ * Сервис бизнес-логики управления пользователями.
+ * Создаёт и обновляет пользователей, формирует DTO для клиентских и auth-сервисов.
+ *
+ * @since 1.0
+ */
 @Service
 public class UserService {
 
     private final UserRepository userRepository;
 
+    /**
+     * Создаёт сервис пользователей.
+     *
+     * @param userRepository реактивный репозиторий пользователей
+     */
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
 
+    /** @param request данные нового пользователя */
     public Mono<UserResponse> create(UserCreateRequest request) {
         return userRepository.findByLogin(request.login())
                 .flatMap(existing -> Mono.<User>error(
@@ -42,6 +54,13 @@ public class UserService {
                                 .map(UserResponse::from);
     }
 
+    /**
+     * Обновляет данные пользователя.
+     *
+     * @param login логин пользователя
+     * @param request поля для обновления
+     * @return обновлённые данные пользователя
+     */
     public Mono<UserResponse> update(String login, UserUpdateRequest request) {
         return userRepository.findByLogin(login)
                 .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found")))
@@ -56,18 +75,24 @@ public class UserService {
                 )).map(UserResponse::from));
     }
 
+    /** @param login логин исключаемого пользователя
+     * @return поток остальных пользователей */
     public Flux<UserResponse> getUsersByLogin(String login) {
         return userRepository.findAll()
                 .filter(user -> !login.equals(user.login()))
                 .map(UserResponse::from);
     }
 
+    /** @param login логин пользователя
+     * @return данные профиля пользователя */
     public Mono<UserResponse> getByLogin(String login) {
         return userRepository.findByLogin(login)
                 .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found")))
                 .map(UserResponse::from);
     }
 
+    /** @param login логин пользователя
+     * @return данные пользователя для сервера аутентификации */
     public Mono<UserAuthResponse> getByLoginForAuth(String login) {
         return userRepository.findByLogin(login)
                 .switchIfEmpty(Mono.error(new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found")))

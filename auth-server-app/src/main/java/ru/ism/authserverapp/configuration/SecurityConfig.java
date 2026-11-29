@@ -28,10 +28,25 @@ import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.util.UUID;
 
+/**
+ * Конфигурация Spring Security и Spring Authorization Server.
+ * Настраивает OAuth2/OpenID Connect endpoints, пользовательский вход,
+ * JWT-декодирование, параметры сервера и шифрование паролей.
+ *
+ * @since 1.0
+ */
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
 
+    /**
+     * Создаёт цепочку безопасности для endpoints сервера авторизации.
+     * Включает поддержку OpenID Connect и публикует JWKS и метаданные сервера.
+     *
+     * @param http конфигурация HTTP-безопасности
+     * @return настроенная цепочка фильтров
+     * @throws Exception при ошибке конфигурации Security
+     */
     @Bean
     @Order(1)
     public SecurityFilterChain authorizationServerSecurityFilterChain(HttpSecurity http)
@@ -58,6 +73,13 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Создаёт цепочку безопасности для страниц входа и регистрации.
+     *
+     * @param http конфигурация HTTP-безопасности
+     * @return настроенная цепочка фильтров
+     * @throws Exception при ошибке конфигурации Security
+     */
     @Bean
     @Order(2)
     public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http)
@@ -77,7 +99,11 @@ public class SecurityConfig {
         return http.build();
     }
 
-
+    /**
+     * Создаёт источник RSA-ключей для подписи и публикации JWT-токенов.
+     *
+     * @return источник JWK для сервера авторизации
+     */
     @Bean
     public JWKSource<SecurityContext> jwkSource() {
         KeyPair keyPair = generateRsaKey();
@@ -103,16 +129,32 @@ public class SecurityConfig {
         return keyPair;
     }
 
+    /**
+     * Создаёт декодер JWT-токенов на основе RSA-ключей сервера.
+     *
+     * @param jwkSource источник криптографических ключей
+     * @return декодер JWT-токенов
+     */
     @Bean
     public JwtDecoder jwtDecoder(JWKSource<SecurityContext> jwkSource) {
         return OAuth2AuthorizationServerConfiguration.jwtDecoder(jwkSource);
     }
 
+    /**
+     * Создаёт настройки сервера авторизации.
+     *
+     * @return настройки сервера с параметрами по умолчанию
+     */
     @Bean
     public AuthorizationServerSettings authorizationServerSettings() {
         return AuthorizationServerSettings.builder().build();
     }
 
+    /**
+     * Создаёт кодировщик BCrypt для хранения паролей.
+     *
+     * @return кодировщик паролей
+     */
     @Bean
     public BCryptPasswordEncoder bCryptPasswordEncoder() {
         return new BCryptPasswordEncoder();

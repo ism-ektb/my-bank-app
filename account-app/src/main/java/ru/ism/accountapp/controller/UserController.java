@@ -15,16 +15,24 @@ import ru.ism.accountapp.dto.ApiDtos.UserUpdateRequest;
 import ru.ism.accountapp.dto.ApiDtos.UserAuthResponse;
 import ru.ism.accountapp.service.UserService;
 
+/**
+ * REST-контроллер управления профилями пользователей.
+ * Предоставляет endpoints регистрации, получения, обновления и аутентификации пользователей.
+ *
+ * @since 1.0
+ */
 @RestController
 @RequestMapping("/api")
 public class UserController {
 
-    private final UserService userService;
-
+    /** @param userService сервис управления пользователями */
     public UserController(UserService userService) {
         this.userService = userService;
     }
 
+    private final UserService userService;
+
+    /** Создаёт пользователя. @param request данные пользователя @return созданный профиль */
     @PostMapping("/users")
     @PreAuthorize("hasRole('SERVER')")
     public Mono<ResponseEntity<UserResponse>> createUser(@Valid @RequestBody UserCreateRequest request) {
@@ -32,12 +40,14 @@ public class UserController {
                 .map(user -> ResponseEntity.status(HttpStatus.CREATED).body(user));
     }
 
+    /** Получает всех пользователей, кроме текущего. */
     @GetMapping("/users/names/others")
     @PreAuthorize("hasRole('USER')")
     public Flux<UserResponse> getNamesOfOtherUsers(Authentication authentication) {
         return userService.getUsersByLogin(authentication.getName());
     }
 
+    /** Получает профиль текущего пользователя. */
     @GetMapping("/users/login")
     @PreAuthorize("hasRole('USER')")
     public Mono<ResponseEntity<UserResponse>> getUserByLogin(Authentication authentication) {
@@ -45,6 +55,7 @@ public class UserController {
                 .map(ResponseEntity::ok);
     }
 
+    /** Обновляет профиль текущего пользователя. */
     @PutMapping("/users")
     @PreAuthorize("hasRole('USER') && hasAuthority('account_write')")
     public Mono<ResponseEntity<UserResponse>> updateUser(
@@ -55,6 +66,7 @@ public class UserController {
                 .map(ResponseEntity::ok);
     }
 
+    /** Возвращает данные пользователя для сервера аутентификации. */
     @GetMapping("/users/login/{login}/auth")
     @PreAuthorize("hasRole('SERVER')")
     public Mono<ResponseEntity<UserAuthResponse>> getUserByLoginForAuth(@PathVariable String login) {
