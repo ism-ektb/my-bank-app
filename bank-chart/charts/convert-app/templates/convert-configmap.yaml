@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: convert-configmap  # Имя ConfigMap будет комбинироваться с именем релиза
+data:
+  ACCOUNT_APP.URL: {{ tpl .Values.service_url.account_url . | quote}}
+  SERVER_APP.URL: {{ tpl .Values.service_url.server_url . | quote}}
+  CURRENCY_RATE_APP.URL: {{ tpl .Values.service_url.rate_url . | quote}}
+  NOTIFICATION_APP.URL: {{ tpl .Values.service_url.notification_url . | quote}}

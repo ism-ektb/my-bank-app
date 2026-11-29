@@ -1,6 +1,7 @@
 package ru.ism.frontapp.client;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
@@ -10,12 +11,7 @@ public class RateClient {
 
     private final WebClient webClient;
 
-    @Autowired
-    public RateClient(WebClient userWebClient) {
-        this(userWebClient, "http://localhost:8082");
-    }
-
-    RateClient(WebClient userWebClient, String baseUrl) {
+    RateClient(WebClient userWebClient, @Value("${bank.currency_rate_app}") String baseUrl) {
         this.webClient = userWebClient.mutate()
                 .baseUrl(baseUrl)
                 .build();

@@ -1,5 +1,7 @@
 package ru.ism.transferapp.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.oauth2.server.resource.web.reactive.function.client.ServerBearerExchangeFilterFunction;
 import org.springframework.stereotype.Component;
@@ -15,8 +17,9 @@ public class TransferClient {
 
     private final WebClient webClient;
 
-    public TransferClient() {
-        this(WebClient.builder(), "http://localhost:8081/");
+    @Autowired
+    public TransferClient(@Value("${bank.account_app}") String baseUrl) {
+        this(WebClient.builder(), baseUrl);
     }
 
     TransferClient(WebClient.Builder webClientBuilder, String baseUrl) {

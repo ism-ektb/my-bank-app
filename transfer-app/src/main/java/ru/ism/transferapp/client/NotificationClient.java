@@ -1,5 +1,7 @@
 package ru.ism.transferapp.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.server.resource.web.reactive.function.client.ServerBearerExchangeFilterFunction;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -10,8 +12,9 @@ public class NotificationClient {
 
     private final WebClient webClient;
 
-    public NotificationClient() {
-        this(WebClient.builder(), "http://localhost:8087");
+    @Autowired
+    public NotificationClient(@Value("${bank.notification_app}") String baseUrl) {
+        this(WebClient.builder(), baseUrl);
     }
 
     NotificationClient(WebClient.Builder webClientBuilder, String baseUrl) {

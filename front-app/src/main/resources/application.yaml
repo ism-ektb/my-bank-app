@@ -14,15 +14,36 @@ spring:
             provider: my_front
             authorization-grant-type:
               - "authorization_code"
-              - "client_credentials"
             client-authentication-method: client_secret_post
-            redirect-uris: "http://localhost:8085/login/oauth2/code/my_front"
-            scope: openid, write, user
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+            scope:
+              - openid
+              - write
+              - user
         provider:
           my_front:
-            issuer-uri: http://localhost:9000
+            issuer-uri: "${bank.server-url}"
+            authorization-uri: "${bank.server-out-url}/oauth2/authorize"
+            token-uri: "${bank.server-url}/oauth2/token"
+            user-info-uri: "${bank.server-url}/userinfo"
+            jwk-set-uri: "${bank.server-url}/oauth2/jwks"
+
+bank:
+  account_app: ${ACCOUNT_APP.URL:http://localhost:8081}
+  cash_app: ${CASH_APP.URL:http://localhost:8083}
+  convert_app: ${CONVERT_APP.URL:http://localhost:8084}
+  currency_rate_app: ${CURRENCY_RATE_APP.URL:http://localhost:8082}
+  transfer_app: ${TRANSFER_APP.URL:http://localhost:8086}
+  server-url: ${SERVER_APP.URL:http://localhost:9000}
+  server-out-url: ${SERVER_APP_OUT.URL::http://localhost:9000}
 
 logging:
   level:
     org.springframework.security: trace
-    org.springframework.web.reactive.function.client.WebClient: TRACE
+    org.springframework.web.reactive.function.client.WebClient: trace
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

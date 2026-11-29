@@ -10,6 +10,7 @@ spring:
       password: password
     oauth2:
       authorizationserver:
+        issuer: ${bank.server-url:http://localhost:9000}
         client:
           my_front:
             registration:
@@ -21,7 +22,7 @@ spring:
                 - "authorization_code"
                 - "client_credentials"
               redirect-uris:
-                - "http://localhost:8085/login/oauth2/code/my_front"
+                - "${bank.front_app_out}/login/oauth2/code/my_front"
 
               scopes:
                 - "openid"
@@ -44,6 +45,16 @@ logging:
   level:
     org:
       springframework:
-        security: trace
-    org.springframework.security.crypto.bcrypt: trace
+        security: info
+    org.springframework.security.crypto.bcrypt: info
 
+bank:
+  front_app_out: ${FRONT_APP_OUT.URL:http://localhost:8085}
+  account_app: ${ACCOUNT_APP.URL:http://localhost:8081}
+  server_app: ${SERVER_APP.URL:http://localhost:9000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

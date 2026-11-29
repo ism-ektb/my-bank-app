@@ -5,16 +5,16 @@ spring:
   application:
     name: account-app
   r2dbc:
-    url: r2dbc:postgresql://localhost:6432/market1
-    username: postgres
-    password: v0IZuTHY0Y
+    url: ${DATABASE_URL:r2dbc:postgresql://localhost:5432/market1}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${SPRING_R2DBC_PASSWORD:v0IZuTHY0Y}
 
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:9000
-          jwk-set-uri: http://localhost:9000/oauth2/jwks
+          issuer-uri: ${bank.auth_server:http://localhost:9000}
+          jwk-set-uri: ${bank.auth_server:http://localhost:9000}/oauth2/jwks
 
 
 logging:
@@ -22,3 +22,11 @@ logging:
     org.springframework.security: trace
     org.springframework.web: trace
 
+bank:
+  auth_server: ${SERVER.URL:http://localhost:9000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: front-configmap  # Имя ConfigMap будет комбинироваться с именем релиза
+data:
+  ACCOUNT_APP.URL: {{ tpl .Values.service_url.account_url . | quote}}
+  SERVER_APP.URL: {{ tpl .Values.service_url.server_url . | quote}}
+  SERVER_APP_OUT.URL: {{ tpl .Values.service_url.server_out_url . | quote}}
+  CASH_APP.URL: {{ tpl .Values.service_url.cash_url . | quote}}
+  CONVERT_APP.URL: {{ tpl .Values.service_url.convert_url . | quote}}
+  CURRENCY_RATE_APP.URL: {{ tpl .Values.service_url.rate_url . | quote}}
+  TRANSFER_APP.URL: {{ tpl .Values.service_url.transfer_url . | quote}}

@@ -1,5 +1,6 @@
 package ru.ism.frontapp.client;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -14,12 +15,7 @@ public class CashClient {
 
     private final WebClient webClient;
 
-    @Autowired
-    public CashClient(WebClient webClient) {
-        this(webClient, "http://localhost:8083/");
-    }
-
-    CashClient(WebClient webClient, String baseUrl) {
+    CashClient(WebClient webClient,  @Value("${bank.cash_app}") String baseUrl) {
         this.webClient = webClient.mutate()
                 .baseUrl(baseUrl).build();
     }

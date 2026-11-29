@@ -1,5 +1,7 @@
 package ru.ism.convertapp.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.oauth2.server.resource.web.reactive.function.client.ServerBearerExchangeFilterFunction;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -10,8 +12,9 @@ public class RateClient {
 
     private final WebClient webClient;
 
-    public RateClient() {
-        this(WebClient.builder(), "http://localhost:8082");
+    @Autowired
+    public RateClient(@Value("${bank.currency_rate_app}") String baseUrl) {
+        this(WebClient.builder(), baseUrl);
     }
 
     RateClient(WebClient.Builder webClientBuilder, String baseUrl) {

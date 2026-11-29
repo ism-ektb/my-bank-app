@@ -2,6 +2,11 @@ rootProject.name = 'my-bank-app'
 include 'account-app'
 include 'front-app'
 include 'auth-server-app'
+include 'currency-rate-app'
+include 'cash-app'
+include 'convert-app'
+include 'transfer-app'
+include 'notification-app'
 
 
 

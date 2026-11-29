@@ -3,6 +3,7 @@ package ru.ism.frontapp.client;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,12 +16,7 @@ import java.math.BigDecimal;
 public class TransferClient {
     private final WebClient webClient;
 
-    @Autowired
-    public TransferClient(WebClient webClient) {
-        this(webClient, "http://localhost:8086/");
-    }
-
-    TransferClient(WebClient webClient, String baseUrl) {
+    TransferClient(WebClient webClient, @Value("${bank.transfer_app}") String baseUrl) {
         this.webClient = webClient.mutate()
                 .baseUrl(baseUrl).build();
     }

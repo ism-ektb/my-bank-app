@@ -1,10 +1,10 @@
-package ru.ism.notiticationapp;
+package ru.ism.notificationapp;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class NotiticationAppApplicationTests {
+class NotificationAppApplicationTests {
 
     @Test
     void contextLoads() {

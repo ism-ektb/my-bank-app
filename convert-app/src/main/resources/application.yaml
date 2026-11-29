@@ -7,14 +7,14 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:9000
-          jwk-set-uri: http://localhost:9000/oauth2/jwks
+          issuer-uri: ${bank.server-url}
+
 
 
 logging:
   level:
-    org.springframework.security: trace
-    org.springframework.web: trace
+    org.springframework.security: info
+    org.springframework.web: info
 
 management:
   endpoints:
@@ -23,3 +23,13 @@ management:
         include: "*"
 server:
   port: 8084
+
+bank:
+  account_app: ${ACCOUNT_APP.URL:http://localhost:8081}
+  cash_app: ${CASH_APP.URL:http://localhost:8083}
+  convert_app: ${CONVERT_APP.URL:http://localhost:8084}
+  currency_rate_app: ${CURRENCY_RATE_APP.URL:http://localhost:8082}
+  transfer_app: ${TRANSFER_APP.URL:http://localhost:8086}
+  server-url: ${SERVER_APP.URL:http://localhost:9000}
+  server-out-url: ${SERVER_APP_OUT.URL:http://localhost:9000}
+  notification_app: ${NOTIFICATION_APP.URL:http://localhost:8087}

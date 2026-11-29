@@ -1,0 +1,170 @@
+
+# Configuration for the customer-db (PostgreSQL dependency)
+# Values here are prefixed according to the Bitnami PostgreSQL chart's structure
+# Check the Bitnami chart's values.yaml for all available options
+global:
+  appSecrets:
+    name: bank-app-secrets
+    keys:
+      databasePassword: database-password
+
+
+account-db:
+  enabled: true
+  # Override values from the official postgresql chart
+  auth:
+    database: market1
+    username: user1
+    existingSecret: bank-app-secrets
+    secretKeys:
+      adminPasswordKey: database-password
+      userPasswordKey: database-password
+
+  primary:
+    persistence:
+      enabled: true
+      size: 1Gi # Small size for example
+account-app:
+  enabled: true
+  hooks:
+    myHook:
+      url: jdbc:postgresql://{{ .Release.Name }}-account-db:5432/market1
+      username: user1
+  image:
+    repository: account-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.4"
+  database:
+    url: r2dbc:postgresql://{{ .Release.Name }}-account-db:5432/market1
+    username: user1
+
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+  envFrom:
+    - configMapRef:
+        name: account-configmap
+  service:
+    port: 8081
+  env:
+    - name: SPRING_R2DBC_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: bank-app-secrets
+          key: database-password
+
+
+front-app:
+  enabled: true
+  image:
+    repository: front-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.14"
+  service_url:
+    account_url: http://{{ .Release.Name }}-account-app:8081
+    server_url: http://{{ .Release.Name }}-server-app:9000
+    server_out_url: http://localhost:9000
+    cash_url: http://{{ .Release.Name }}-cash-app:8083
+    convert_url: http://{{ .Release.Name }}-convert-app:8084
+    rate_url: http://{{ .Release.Name }}-rate-app:8082
+    transfer_url: http://{{ .Release.Name }}-transfer-app:8086
+  envFrom:
+    - configMapRef:
+        name: front-configmap
+  service:
+    type: LoadBalancer
+    port: 8085
+
+server-app:
+  enabled: true
+  image:
+    repository: server-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.8"
+  service_url:
+    front_out_url: http://localhost:8085
+    account_url: http://{{ .Release.Name }}-account-app:8081
+    server_url: http://{{ .Release.Name }}-server-app:9000
+  envFrom:
+    - configMapRef:
+        name: server-configmap
+  service:
+    type: LoadBalancer
+    port: 9000
+
+cash-app:
+  enabled: true
+  image:
+    repository: cash-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  service_url:
+    notification_url: http://{{ .Release.Name }}-notification-app:8087
+    account_url: http://{{ .Release.Name }}-account-app:8081
+    server_url: http://{{ .Release.Name }}-server-app:9000
+  envFrom:
+    - configMapRef:
+        name: cash-configmap
+  service:
+    port: 8083
+
+rate-app:
+  enabled: true
+  image:
+    repository: rate-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+  envFrom:
+    - configMapRef:
+        name: rate-configmap
+  service:
+    port: 8082
+
+convert-app:
+  enabled: true
+  image:
+    repository: convert-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+    notification_url: http://{{ .Release.Name }}-notification-app:8087
+    account_url: http://{{ .Release.Name }}-account-app:8081
+    rate_url: http://{{ .Release.Name }}-rate-app:8082
+  envFrom:
+    - configMapRef:
+        name: convert-configmap
+  service:
+    port: 8084
+
+notification-app:
+  enabled: true
+  image:
+    repository: notification-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+    account_url: http://{{ .Release.Name }}-account-app:8081
+  envFrom:
+    - configMapRef:
+        name: notification-configmap
+  service:
+    port: 8087
+
+transfer-app:
+  enabled: true
+  image:
+    repository: transfer-app
+    pullPolicy: IfNotPresent
+    tag: "0.0.2"
+  service_url:
+    server_url: http://{{ .Release.Name }}-server-app:9000
+    account_url: http://{{ .Release.Name }}-account-app:8081
+    notification_uri: http://{{ .Release.Name }}-notification-app:8087
+  envFrom:
+    - configMapRef:
+        name: transfer-configmap
+  service:
+    port: 8086

@@ -1,5 +1,7 @@
 package ru.ism.convertapp.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.oauth2.server.resource.web.reactive.function.client.ServerBearerExchangeFilterFunction;
 import org.springframework.stereotype.Component;
@@ -14,8 +16,9 @@ public class AccountClient {
 
     private final WebClient webClient;
 
-    public AccountClient() {
-        this(WebClient.builder(), "http://localhost:8081/");
+    @Autowired
+    public AccountClient(@Value("${bank.account_app}") String baseUrl) {
+        this(WebClient.builder(), baseUrl);
     }
 
     AccountClient(WebClient.Builder webClientBuilder, String baseUrl) {

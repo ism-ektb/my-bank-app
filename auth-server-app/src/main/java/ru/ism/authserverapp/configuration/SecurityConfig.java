@@ -43,9 +43,10 @@ public class SecurityConfig {
                     authorizationServer
                             .oidc(Customizer.withDefaults());    // Enable OpenID Connect 1.0
                 })
-                .authorizeHttpRequests((authorize) ->
-                        authorize
-                                .anyRequest().authenticated()
+                .authorizeHttpRequests(auth -> auth
+                        .requestMatchers("/.well-known/openid-configuration", "/oauth2/jwks").permitAll()
+                        .requestMatchers("/userinfo").permitAll()
+                        .anyRequest().authenticated()
                 )
                 .exceptionHandling((exceptions) -> exceptions
                         .defaultAuthenticationEntryPointFor(

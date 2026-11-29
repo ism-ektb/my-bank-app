@@ -1,5 +1,6 @@
 package ru.ism.authserverapp.configuration;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.oauth2.client.*;
@@ -17,13 +18,13 @@ import org.springframework.web.client.RestClient;
 public class AuthClientConfig {
 
     @Bean
-    public ClientRegistrationRepository clientRegistrationRepository() {
+    public ClientRegistrationRepository clientRegistrationRepository(@Value("${bank.server_app}") String path) {
         ClientRegistration client = ClientRegistration.withRegistrationId("auth-server-client")
                 .clientId("auth-server-client")
                 .clientSecret("654321")
                 .authorizationGrantType(AuthorizationGrantType.CLIENT_CREDENTIALS)
                 .clientAuthenticationMethod(ClientAuthenticationMethod.CLIENT_SECRET_BASIC)
-                .tokenUri("http://localhost:9000/oauth2/token")
+                .tokenUri(path + "/oauth2/token")
                 .scope("server")
                 .build();
 
@@ -51,14 +52,16 @@ public class AuthClientConfig {
     }
 
     @Bean
-    public RestClient userServiceRestClient(OAuth2AuthorizedClientManager manager) {
+    public RestClient userServiceRestClient(
+            OAuth2AuthorizedClientManager manager,
+            @Value("${bank.account_app}") String accountAppUrl) {
         OAuth2ClientHttpRequestInterceptor interceptor =
                 new OAuth2ClientHttpRequestInterceptor(manager);
 
         interceptor.setClientRegistrationIdResolver(request -> "auth-server-client");
 
         return RestClient.builder()
-                .baseUrl("http://localhost:8081")
+                .baseUrl(accountAppUrl)
                 .requestInterceptor(interceptor)
                 .build();
     }

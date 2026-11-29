@@ -31,9 +31,9 @@ class UserClientTest {
 
     @BeforeEach
     void setUp() {
-        RestClient.Builder builder = RestClient.builder().baseUrl("http://localhost:8081");
+        RestClient.Builder builder = RestClient.builder();
         server = MockRestServiceServer.bindTo(builder).build();
-        userClient = new UserClient(builder);
+        userClient = new UserClient(builder, "http://localhost:8081");
     }
 
     @AfterEach

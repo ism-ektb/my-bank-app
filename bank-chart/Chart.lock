@@ -1,0 +1,30 @@
+dependencies:
+- name: postgresql
+  repository: https://charts.bitnami.com/bitnami
+  version: 18.7.8
+- name: account-app
+  repository: file://./charts/account-app
+  version: 0.1.0
+- name: front-app
+  repository: file://./charts/front-app
+  version: 0.1.0
+- name: server-app
+  repository: file://./charts/server-app
+  version: 0.1.0
+- name: cash-app
+  repository: file://./charts/cash-app
+  version: 0.1.0
+- name: rate-app
+  repository: file://./charts/rate-app
+  version: 0.1.0
+- name: convert-app
+  repository: file://./charts/convert-app
+  version: 0.1.0
+- name: notification-app
+  repository: file://./charts/notification-app
+  version: 0.1.0
+- name: transfer-app
+  repository: file://./charts/transfer-app
+  version: 0.1.0
+digest: sha256:6ab904ad3483d1cb931d13645a0dba88244d53aeef4d6fa091f313df061bf12b
+generated: "2026-11-29T14:31:33.7927547+05:00"

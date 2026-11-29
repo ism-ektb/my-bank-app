@@ -1,46 +1,52 @@
 group "default" {
-  targets = ["account", "cash", "transfer", "front", "gateway", "notification", "liquibase"]
+  targets = ["account", "front", "server", "cash", "convert", "rate", "notification", "transfer"]
 }
 
 target "account" {
 
-  context = "./my-bank-account-app"
+  context = "./account-app"
   dockerfile = "Dockerfile"
-  tags = ["my-bank-account:1.3.1"]
-}
-
-target "cash" {
-  context = "./my-bank-cash-app"
-  dockerfile = "Dockerfile"
-  tags = ["my-bank-cash:1.3.1"]
-}
-
-target "transfer" {
-  context = "./my-bank-transfer-app"
-  dockerfile = "Dockerfile"
-  tags = ["my-bank-transfer:1.3.1"]
+  tags = ["account-app:0.0.4"]
 }
 
 target "front" {
-  context = "./my-bank-front-app"
+  context = "./front-app"
   dockerfile = "Dockerfile"
-  tags = ["my-bank-front:1.3.1"]
+  tags = ["front-app:0.0.14"]
 }
 
-target "gateway" {
-  context = "./my-bank-gateway"
+target "server" {
+  context = "./auth-server-app"
   dockerfile = "Dockerfile"
-  tags = ["my-bank-gateway:1.3.1"]
+  tags = ["server-app:0.0.8"]
+}
+
+target "cash" {
+  context = "./cash-app"
+  dockerfile = "Dockerfile"
+  tags = ["cash-app:0.0.2"]
+}
+
+target "convert" {
+  context = "./convert-app"
+  dockerfile = "Dockerfile"
+  tags = ["convert-app:0.0.2"]
+}
+
+target "rate" {
+  context = "./currency-rate-app"
+  dockerfile = "Dockerfile"
+  tags = ["rate-app:0.0.2"]
 }
 
 target "notification" {
-  context = "./my-bank-notification-app"
+  context = "./notification-app"
   dockerfile = "Dockerfile"
-  tags = ["my-bank-notification:1.3.1"]
+  tags = ["notification-app:0.0.2"]
 }
 
-target "liquibase" {
-  context = "./my-bank-liquibase"
+target "transfer" {
+  context = "./transfer-app"
   dockerfile = "Dockerfile"
-  tags = ["my-bank-liquibase:1.0.2"]
+  tags = ["transfer-app:0.0.2"]
 }

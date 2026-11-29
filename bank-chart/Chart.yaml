@@ -1,0 +1,61 @@
+apiVersion: v2
+name: account-chart
+description: Umbrella chart for Customer and Order microservices
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+
+dependencies:
+  - name: postgresql
+    version: "18.7.8" # Using a specific known stable version from Bitnami history
+    repository: "https://charts.bitnami.com/bitnami"
+    alias: account-db # Alias to distinguish this instance
+    condition: account-db.enabled
+
+  - name: account-app
+    version: 0.1.0
+    repository: "file://./charts/account-app"
+    alias: account-app
+    condition: account-app.enabled
+
+  - name: front-app
+    version: 0.1.0
+    repository: "file://./charts/front-app"
+    alias: front-app
+    condition: front-app.enabled
+
+  - name: server-app
+    version: 0.1.0
+    repository: "file://./charts/server-app"
+    alias: server-app
+    condition: server-app.enabled
+
+  - name: cash-app
+    version: 0.1.0
+    repository: "file://./charts/cash-app"
+    alias: cash-app
+    condition: cash-app.enabled
+
+  - name: rate-app
+    version: 0.1.0
+    repository: "file://./charts/rate-app"
+    alias: rate-app
+    condition: rate-app.enabled
+
+  - name: convert-app
+    version: 0.1.0
+    repository: "file://./charts/convert-app"
+    alias: convert-app
+    condition: convert-app.enabled
+
+  - name: notification-app
+    version: 0.1.0
+    repository: "file://./charts/notification-app"
+    alias: notification-app
+    condition: notification-app.enabled
+
+  - name: transfer-app
+    version: 0.1.0
+    repository: "file://./charts/transfer-app"
+    alias: transfer-app
+    condition: transfer-chart.app

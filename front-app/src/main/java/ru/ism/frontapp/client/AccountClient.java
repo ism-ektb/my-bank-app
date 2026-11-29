@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotNull;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.security.core.context.ReactiveSecurityContextHolder;
 import org.springframework.stereotype.Component;
@@ -35,13 +36,8 @@ public class AccountClient {
             .maximumSize(1_000)
             .build();
 
-    @Autowired
-    public AccountClient(WebClient userWebClient) {
-        this(userWebClient, "http://localhost:8081");
-    }
-
-    AccountClient(WebClient userWebClient, String baseUrl) {
-        this.webClient = userWebClient.mutate()
+    AccountClient(WebClient webClient, @Value("${bank.account_app}") String baseUrl) {
+        this.webClient = webClient.mutate()
                 .baseUrl(baseUrl)
                 .build();
     }
@@ -116,7 +112,6 @@ public class AccountClient {
     }
 
 
-
     public Flux<UserResponse> findOtherUserNames() {
         return ReactiveSecurityContextHolder.getContext()
                 .map(context -> context.getAuthentication().getName())
@@ -136,10 +131,10 @@ public class AccountClient {
     }
 
     public Flux<AccountResponse> getUserAccounts() {
-        return  webClient.get()
-                                .uri("/api/users/accounts")
-                                .retrieve()
-                                .bodyToFlux(AccountResponse.class);
+        return webClient.get()
+                .uri("/api/users/accounts")
+                .retrieve()
+                .bodyToFlux(AccountResponse.class);
     }
 
     public record UserResponse(
@@ -162,7 +157,6 @@ public class AccountClient {
             @NotNull @DecimalMin(value = "0.00", inclusive = true) BigDecimal initialBalance
     ) {
     }
-
 
 
     public record AccountResponse(

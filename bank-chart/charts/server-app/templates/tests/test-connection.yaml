@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "server-app.fullname" . }}-test-connection"
+  labels:
+    {{- include "server-app.labels" . | nindent 4 }}
+  annotations:
+    "helm.sh/hook": test
+    "helm.sh/hook-delete-policy": before-hook-creation,hook-succeeded
+spec:
+  containers:
+    - name: health-check
+      image: busybox:1.36
+      command: ['/bin/sh', '-c']
+      args:
+        - |
+          i=1
+          while [ "$i" -le 30 ]; do
+            if wget -q -T 5 -O /dev/null http://{{ include "server-app.fullname" . }}:{{ .Values.service.port }}/actuator/health; then
+              echo "Health check passed"
+              exit 0
+            fi
+            echo "Waiting for server app ($i/30)..."
+            i=$((i + 1))
+            sleep 2
+          done
+          echo "Health check failed"
+          exit 1
+  restartPolicy: Never

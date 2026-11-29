@@ -1,5 +1,7 @@
 package ru.ism.notificationapp.client;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -14,11 +16,12 @@ public class UserClient {
 
     private final RestClient restClient;
 
-    public UserClient() {
-        this(RestClient.builder());
+    @Autowired
+    public UserClient(@Value("${bank.account_app}") String baseURL) {
+        this(RestClient.builder(), baseURL);
     }
 
-    UserClient(RestClient.Builder restClientBuilder) {
+    UserClient(RestClient.Builder restClientBuilder, String baseURL) {
         ClientHttpRequestInterceptor bearerForwarder = (request, body, execution) -> {
             var auth = SecurityContextHolder.getContext().getAuthentication();
             if (auth instanceof JwtAuthenticationToken jwtAuth) {
@@ -28,7 +31,7 @@ public class UserClient {
         };
         this.restClient = restClientBuilder
                 .requestInterceptor(bearerForwarder)
-                .baseUrl("http://localhost:8081")
+                .baseUrl(baseURL)
                 .build();
     }
 

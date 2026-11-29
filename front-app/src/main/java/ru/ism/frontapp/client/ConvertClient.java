@@ -2,6 +2,7 @@ package ru.ism.frontapp.client;
 
 import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -15,12 +16,7 @@ public class ConvertClient {
 
     private final WebClient webClient;
 
-    @Autowired
-    public ConvertClient(WebClient userWebClient) {
-        this(userWebClient, "http://localhost:8084");
-    }
-
-    ConvertClient(WebClient userWebClient, String baseUrl) {
+    ConvertClient(WebClient userWebClient, @Value("${bank.convert_app}") String baseUrl) {
         this.webClient = userWebClient.mutate()
                 .baseUrl(baseUrl)
                 .build();
@@ -41,5 +37,6 @@ public class ConvertClient {
     public record FrontConvertRequest(
             @NotNull Currency toCurrency,
             @NotNull Currency fromCurrency,
-            @NotNull BigDecimal sum){}
+            @NotNull BigDecimal sum) {
+    }
 }
