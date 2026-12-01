@@ -23,6 +23,10 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Component
+/**
+ * Реактивный HTTP-клиент для профилей и счетов сервиса учётных записей.
+ * Кэширует данные профиля и список других пользователей на пять минут.
+ */
 public class AccountClient {
 
 
@@ -42,6 +46,11 @@ public class AccountClient {
                 .build();
     }
 
+    /**
+     * Получает профиль текущего аутентифицированного пользователя.
+     *
+     * @return реактивный результат с профилем пользователя
+     */
     public Mono<UserResponse> findByLogin() {
         return ReactiveSecurityContextHolder.getContext()
                 .map(context -> context.getAuthentication().getName())
@@ -59,6 +68,12 @@ public class AccountClient {
                 });
     }
 
+    /**
+     * Обновляет профиль текущего пользователя и сбрасывает связанные кэши.
+     *
+     * @param request поля профиля для обновления
+     * @return реактивный результат с обновлённым профилем
+     */
     public Mono<UserResponse> updateUser(UserUpdateRequest request) {
         return webClient.put()
                 .uri("/api/users")
@@ -79,6 +94,12 @@ public class AccountClient {
                 });
     }
 
+    /**
+     * Создаёт счёт для текущего пользователя.
+     *
+     * @param request валюта и начальный баланс счёта
+     * @return реактивный результат с созданным счётом
+     */
     public Mono<AccountResponse> createAccount(AccountCreateRequest request) {
         return webClient.post()
                 .uri("/api/users/accounts")
@@ -96,6 +117,12 @@ public class AccountClient {
 
     }
 
+    /**
+     * Удаляет счёт текущего пользователя в указанной валюте.
+     *
+     * @param currency валюта удаляемого счёта
+     * @return реактивный результат операции
+     */
     public Mono<Void> deleteAccount(Currency currency) {
         return webClient.delete()
                 .uri("/api/users/accounts/{currency}", currency)
@@ -112,6 +139,11 @@ public class AccountClient {
     }
 
 
+    /**
+     * Получает профили других пользователей и кэширует результат на пять минут.
+     *
+     * @return поток профилей пользователей, кроме текущего
+     */
     public Flux<UserResponse> findOtherUserNames() {
         return ReactiveSecurityContextHolder.getContext()
                 .map(context -> context.getAuthentication().getName())
@@ -130,6 +162,11 @@ public class AccountClient {
                 });
     }
 
+    /**
+     * Получает счета текущего пользователя.
+     *
+     * @return поток счетов пользователя
+     */
     public Flux<AccountResponse> getUserAccounts() {
         return webClient.get()
                 .uri("/api/users/accounts")
@@ -137,6 +174,7 @@ public class AccountClient {
                 .bodyToFlux(AccountResponse.class);
     }
 
+    /** Представляет краткие сведения о пользователе. */
     public record UserResponse(
             Long id,
             String name,
@@ -145,6 +183,7 @@ public class AccountClient {
     ) {
     }
 
+    /** Содержит изменяемые поля профиля пользователя. */
     public record UserUpdateRequest(
             String name,
             @MinAge(18) LocalDate birthDate,
@@ -152,6 +191,7 @@ public class AccountClient {
     ) {
     }
 
+    /** Содержит параметры создания счёта. */
     public record AccountCreateRequest(
             @NotBlank Currency currency,
             @NotNull @DecimalMin(value = "0.00", inclusive = true) BigDecimal initialBalance
@@ -159,6 +199,7 @@ public class AccountClient {
     }
 
 
+    /** Представляет сведения о банковском счёте. */
     public record AccountResponse(
             Long id,
             String userLogin,

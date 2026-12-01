@@ -10,6 +10,7 @@ import reactor.test.StepVerifier;
 import ru.ism.accountapp.domain.User;
 import ru.ism.accountapp.dto.ApiDtos.UserCreateRequest;
 import ru.ism.accountapp.repository.UserRepository;
+import ru.ism.accountapp.service.impl.UserServiceImpl;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -26,7 +27,7 @@ class UserServiceTest {
     @BeforeEach
     void setUp() {
         userRepository = mock(UserRepository.class);
-        userService = new UserService(userRepository);
+        userService = new UserServiceImpl(userRepository);
     }
 
     @Test

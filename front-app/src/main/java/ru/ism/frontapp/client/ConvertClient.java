@@ -12,6 +12,9 @@ import ru.ism.frontapp.domain.Currency;
 import java.math.BigDecimal;
 
 @Component
+/**
+ * Реактивный HTTP-клиент для конвертации валют через convert-сервис.
+ */
 public class ConvertClient {
 
     private final WebClient webClient;
@@ -22,6 +25,12 @@ public class ConvertClient {
                 .build();
     }
 
+    /**
+     * Выполняет конвертацию между счетами текущего пользователя.
+     *
+     * @param request исходная и целевая валюты, а также сумма
+     * @return реактивный результат операции
+     */
     public Mono<Void> convertCurrency(FrontConvertRequest request) {
         return webClient.put()
                 .uri("/api/convert")
@@ -34,6 +43,7 @@ public class ConvertClient {
                 .bodyToMono(Void.class);
     }
 
+    /** Содержит параметры запроса на конвертацию валюты. */
     public record FrontConvertRequest(
             @NotNull Currency toCurrency,
             @NotNull Currency fromCurrency,

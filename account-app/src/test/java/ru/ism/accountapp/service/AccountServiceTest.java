@@ -13,6 +13,7 @@ import ru.ism.accountapp.domain.User;
 import ru.ism.accountapp.dto.ApiDtos.AccountCreateRequest;
 import ru.ism.accountapp.repository.AccountRepository;
 import ru.ism.accountapp.repository.UserRepository;
+import ru.ism.accountapp.service.impl.AccountServiceImpl;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -32,7 +33,7 @@ class AccountServiceTest {
     void setUp() {
         accountRepository = mock(AccountRepository.class);
         userRepository = mock(UserRepository.class);
-        accountService = new AccountService(accountRepository, userRepository);
+        accountService = new AccountServiceImpl(accountRepository, userRepository);
     }
 
     @Test

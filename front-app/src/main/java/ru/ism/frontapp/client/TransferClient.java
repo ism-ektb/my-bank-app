@@ -13,6 +13,9 @@ import ru.ism.frontapp.domain.Currency;
 import java.math.BigDecimal;
 
 @Component
+/**
+ * Реактивный HTTP-клиент для перевода средств между пользователями.
+ */
 public class TransferClient {
     private final WebClient webClient;
 
@@ -21,6 +24,12 @@ public class TransferClient {
                 .baseUrl(baseUrl).build();
     }
 
+    /**
+     * Переводит средства на счёт другого пользователя.
+     *
+     * @param request получатель, валюта и сумма перевода
+     * @return реактивный результат операции
+     */
     public Mono<Void> transferBalance(TransferRequest request) {
         return webClient.put()
                 .uri("api/transfer")
@@ -33,9 +42,11 @@ public class TransferClient {
                 .bodyToMono(Void.class);
     }
 
+    /** Содержит параметры изменения баланса. */
     public record BalanceChangeRequest(BigDecimal delta, Currency currency) {
     }
 
+    /** Содержит параметры перевода средств. */
     public record TransferRequest(
             @NotNull String toLogin,
             @NotNull Currency currency,

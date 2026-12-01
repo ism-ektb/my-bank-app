@@ -7,6 +7,9 @@ import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Mono;
 
 @Component
+/**
+ * Реактивный HTTP-клиент для получения курсов валют.
+ */
 public class RateClient {
 
     private final WebClient webClient;
@@ -17,6 +20,11 @@ public class RateClient {
                 .build();
     }
 
+    /**
+     * Получает текущий курс евро.
+     *
+     * @return реактивный результат с курсом евро
+     */
     public Mono<Float> getEuroRate() {
         return webClient.get()
                 .uri("/rate/euro")
@@ -24,6 +32,11 @@ public class RateClient {
                 .bodyToMono(Float.class);
     }
 
+    /**
+     * Получает текущий курс доллара.
+     *
+     * @return реактивный результат с курсом доллара
+     */
     public Mono<Float> getDollarRate() {
         return webClient.get()
                 .uri("/rate/dollar")

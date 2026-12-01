@@ -17,6 +17,9 @@ import java.time.LocalDate;
 import java.util.Objects;
 
 @Controller
+/**
+ * Обрабатывает пользовательские запросы интерфейса и координирует вызовы backend-клиентов.
+ */
 public class MainController {
 
     private final AccountClient accountClient;
@@ -34,11 +37,20 @@ public class MainController {
         this.transferClient = transferClient;
     }
 
+    /** Перенаправляет корневой адрес на страницу счетов. */
     @GetMapping
     public Mono<String> index() {
         return Mono.just("redirect:/account");
     }
 
+    /**
+     * Подготавливает данные профиля, счетов, других пользователей и курсов для главной страницы.
+     *
+     * @param model модель данных шаблона
+     * @param error признак ошибки операции
+     * @param info признак успешной операции
+     * @return реактивный результат с именем шаблона
+     */
     @GetMapping("/account")
     public Mono<String> home(Model model, @RequestParam(required = false, name = "error", defaultValue = "") String error,
                              @RequestParam(required = false, value = "info", defaultValue = "") String info) {
@@ -79,6 +91,12 @@ public class MainController {
                                 }));
     }
 
+    /**
+     * Обновляет данные профиля из отправленной формы.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/account")
     public Mono<String> editAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
@@ -93,6 +111,12 @@ public class MainController {
                 .onErrorReturn("redirect:/account?error=error");
     }
 
+    /**
+     * Создаёт счёт из данных отправленной формы.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/account/create")
     public Mono<String> createAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
@@ -106,6 +130,12 @@ public class MainController {
                 .onErrorReturn("redirect:/account?error=error");
     }
 
+    /**
+     * Удаляет счёт, указанный в отправленной форме.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/account/delete")
     public Mono<String> deleteAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
@@ -117,6 +147,12 @@ public class MainController {
                 .onErrorReturn("redirect:/account?error=error");
     }
 
+    /**
+     * Выполняет пополнение или списание средств в зависимости от действия формы.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/cash")
     public Mono<String> cashOperation(ServerWebExchange exchange) {
         return exchange.getFormData()
@@ -135,6 +171,12 @@ public class MainController {
                 .onErrorReturn("redirect:/account?error=error");
     }
 
+    /**
+     * Конвертирует сумму между выбранными валютами.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/convert")
     public Mono<String> convertCurrency(ServerWebExchange exchange) {
         return exchange.getFormData()
@@ -157,6 +199,12 @@ public class MainController {
                 .onErrorReturn("redirect:/account?error=error");
     }
 
+    /**
+     * Переводит средства пользователю, указанному в форме.
+     *
+     * @param exchange текущий веб-обмен с данными формы
+     * @return реактивный результат с адресом перенаправления
+     */
     @PostMapping("/transfer")
     public Mono<String> transfer(ServerWebExchange exchange) {
         return exchange.getFormData()
