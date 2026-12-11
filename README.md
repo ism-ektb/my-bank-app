@@ -27,16 +27,16 @@ UI кеширует данные.
 2. Зайти в папку 'my-bank-app'
 3. Сменить ветку с 'main' на 'sprint_12'
 4. Открыть проект в среде разработки
-5. Соберём проект вместе с запуском тестов командой "gradle bootJar"
+5. Соберём проект командой "gradle bootJar"
 6. Находясь в директории 'my-bank-app', выполнить команду "docker buildx bake". Будут собраны имиджи всех модулей.
 7. Находясь в директории 'my-bank-app', выполнить команду "kubectl create secret generic bank-app-secrets --from-env-file=bank-secrets.env" . Для загрузки в Kubernetes файла с паролем к БД
 8. Добавить в Helm библиотеку Bitnami командами:
     - 'helm repo add bitnami https://charts.bitnami.com/bitnami'    
     - 'helm repo update' 
-9. Находясь в директории 'my-bank-app', выполнить команду 'helm dependency build bank-chart/' (возможно придется включить VPN)
-10. Запустить проект командой 'helm install bank-chart bank-chart/' 
+9. Находясь в директории 'my-bank-app', выполнить команду 'helm dependency build \bank-chart' (возможно придется включить VPN)
+10. Запустить проект командой 'helm install bank-chart \bank-chart' 
 
-Следить за запуском проекта можно командой 'kubectl get pods' поды c фронтом сервисом счетов запустится не сразу, т.к. для запуска им необходимы другие поды
+Следить за запуском проекта можно командой 'kubectl get pods' поды c фронтом и сервисом счетов запустится не сразу, т.к. для запуска им необходимы другие поды
 
 ## Приложение будет доступно по порту 8085.
 
