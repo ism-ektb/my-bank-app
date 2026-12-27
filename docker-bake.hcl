@@ -1,5 +1,5 @@
 group "default" {
-  targets = ["account", "cash", "transfer", "front", "gateway", "notification", "liquibase"]
+  targets = ["account", "front", "server", "cash", "convert", "rate", "notification", "transfer"]
 }
 
 variable "IMAGE_PREFIX" {
