@@ -1,6 +1,6 @@
 server:
   port: 8085
-  forward-headers-strategy: native
+  forward-headers-strategy: framework
 
 spring:
   application:
@@ -49,4 +49,4 @@ management:
   endpoints:
     web:
       exposure:
-        include: "*"
+        include: "*" , "httpexchanges"
