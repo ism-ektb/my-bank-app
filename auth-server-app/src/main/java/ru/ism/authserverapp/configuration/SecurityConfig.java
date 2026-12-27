@@ -86,12 +86,13 @@ public class SecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/auth/register", "/auth/login", "/login/**", "/css/**", "/js/**", "/test/**").permitAll()
+                        .requestMatchers("/auth/register", "/auth/login").permitAll()
+                    //    .requestMatchers("/login/**", "/css/**", "/js/**", "/test/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
                         .loginPage("/auth/login")
-                        .loginProcessingUrl("/login")
+                        .loginProcessingUrl("/auth/login")
                         .successHandler(new SavedRequestAwareAuthenticationSuccessHandler())
                         .permitAll()
                 );

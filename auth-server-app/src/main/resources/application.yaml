@@ -45,8 +45,8 @@ logging:
   level:
     org:
       springframework:
-        security: info
-    org.springframework.security.crypto.bcrypt: info
+        security: trace
+        web: trace
 
 bank:
   front_app_out: ${FRONT_APP_OUT.URL:http://localhost:8085}

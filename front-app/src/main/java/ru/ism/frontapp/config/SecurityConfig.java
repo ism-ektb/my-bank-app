@@ -41,7 +41,7 @@ public class SecurityConfig {
                     })
                     .then(Mono.defer(() -> {
                         exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.SEE_OTHER);
-                        exchange.getResponse().getHeaders().setLocation(URI.create("/"));
+                        exchange.getResponse().getHeaders().setLocation(URI.create("/account"));
                         return exchange.getResponse().setComplete();
                     }));
         };
@@ -78,20 +78,7 @@ public class SecurityConfig {
         };
 
 
-        ServerAuthenticationFailureHandler failureHandler = (webFilterExchange, exception) -> {
-            var exchange = webFilterExchange.getExchange();
 
-            return exchange.getSession()
-                    .doOnNext(session -> {
-                        session.getAttributes().put("authFailureMessage",
-                                "Ошибка аутентификации: " + exception.getMessage());
-                    })
-                    .then(Mono.defer(() -> {
-                        exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.SEE_OTHER);
-                        exchange.getResponse().getHeaders().setLocation(URI.create("/auth/login?error=1"));
-                        return exchange.getResponse().setComplete();
-                    }));
-        };
 
 
 
