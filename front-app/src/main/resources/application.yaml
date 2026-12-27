@@ -1,5 +1,6 @@
 server:
   port: 8085
+  forward-headers-strategy: native
 
 spring:
   application:
@@ -27,6 +28,7 @@ spring:
             token-uri: "${bank.server-url}/oauth2/token"
             user-info-uri: "${bank.server-url}/userinfo"
             jwk-set-uri: "${bank.server-url}/oauth2/jwks"
+
 
 bank:
   front_app_out: ${FRONT_APP_OUT.URL:http://localhost:8085}
