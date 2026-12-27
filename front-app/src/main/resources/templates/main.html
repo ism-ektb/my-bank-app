@@ -15,7 +15,7 @@
 </div>
 <div class="alert alert-success" role="alert" th:if="${info!=null}" th:text="${info}"/>
 <div class="float-end">
-    <form th:action="@{/logout}" method="post">
+    <form th:action="@{/account/logout}" method="post">
         <input type="submit" value="Log out"/>
         <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
     </form>

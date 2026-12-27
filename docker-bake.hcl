@@ -16,13 +16,13 @@ target "account" {
 target "front" {
   context = "."
   dockerfile = "./front-app/Dockerfile"
-  tags = ["${IMAGE_PREFIX}/my-bank-front-app:0.1.2"]
+  tags = ["${IMAGE_PREFIX}/my-bank-front-app:0.1.3"]
 }
 
 target "server" {
   context = "."
   dockerfile = "./auth-server-app/Dockerfile"
-  tags = ["${IMAGE_PREFIX}/my-bank-auth-server-app:0.1.2"]
+  tags = ["${IMAGE_PREFIX}/my-bank-auth-server-app:0.1.3"]
 }
 
 target "cash" {
