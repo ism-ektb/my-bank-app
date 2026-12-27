@@ -15,7 +15,7 @@ spring:
           my_front:
             registration:
               client-id: "my_front"
-              client-secret: "$2a$10$M024XHosz.Pv089aTcLZd.M9XJFBXdO1wwOLfHCgTmybPTrGGVWlS"
+              client-secret: "${CLIENT_SECRET_BC:$2a$10$M024XHosz.Pv089aTcLZd.M9XJFBXdO1wwOLfHCgTmybPTrGGVWlS}"
               client-authentication-methods:
                 - "client_secret_post"
               authorization-grant-types:

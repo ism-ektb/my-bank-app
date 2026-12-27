@@ -1,52 +1,56 @@
 group "default" {
-  targets = ["account", "front", "server", "cash", "convert", "rate", "notification", "transfer"]
+  targets = ["account", "cash", "transfer", "front", "gateway", "notification", "liquibase"]
+}
+
+variable "IMAGE_PREFIX" {
+  default = "ghcr.io/ism-ektb"
 }
 
 target "account" {
 
-  context = "./account-app"
-  dockerfile = "Dockerfile"
-  tags = ["account-app:0.0.4"]
+  context = "."
+  dockerfile = "./account-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-account-app:0.1.0"]
 }
 
 target "front" {
-  context = "./front-app"
-  dockerfile = "Dockerfile"
-  tags = ["front-app:0.0.14"]
+  context = "."
+  dockerfile = "./front-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-front-app:0.1.0"]
 }
 
 target "server" {
-  context = "./auth-server-app"
-  dockerfile = "Dockerfile"
-  tags = ["server-app:0.0.8"]
+  context = "."
+  dockerfile = "./auth-server-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-auth-server-app:0.1.0"]
 }
 
 target "cash" {
-  context = "./cash-app"
-  dockerfile = "Dockerfile"
-  tags = ["cash-app:0.0.2"]
+  context = "."
+  dockerfile = "./cash-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-cash-app:0.1.0"]
 }
 
 target "convert" {
-  context = "./convert-app"
-  dockerfile = "Dockerfile"
-  tags = ["convert-app:0.0.2"]
+  context = "."
+  dockerfile = "./convert-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-convert-app:0.1.0"]
 }
 
 target "rate" {
-  context = "./currency-rate-app"
-  dockerfile = "Dockerfile"
-  tags = ["rate-app:0.0.2"]
+  context = "."
+  dockerfile = "./currency-rate-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-currency-rate-app:0.1.0"]
 }
 
 target "notification" {
-  context = "./notification-app"
-  dockerfile = "Dockerfile"
-  tags = ["notification-app:0.0.2"]
+  context = "."
+  dockerfile = "./notification-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-notification-app:0.1.0"]
 }
 
 target "transfer" {
-  context = "./transfer-app"
-  dockerfile = "Dockerfile"
-  tags = ["transfer-app:0.0.2"]
+  context = "."
+  dockerfile = "./transfer-app/Dockerfile"
+  tags = ["${IMAGE_PREFIX}/my-bank-transfer-app:0.1.0"]
 }

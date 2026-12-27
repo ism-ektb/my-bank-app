@@ -153,7 +153,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/cash")
+    @PostMapping("/account/cash")
     public Mono<String> cashOperation(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData -> {
@@ -177,7 +177,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/convert")
+    @PostMapping("/account/convert")
     public Mono<String> convertCurrency(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData -> {
@@ -205,7 +205,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/transfer")
+    @PostMapping("/account/transfer")
     public Mono<String> transfer(ServerWebExchange exchange) {
         return exchange.getFormData()
                .filter(formData -> formData.getFirst("transfer_value") != null

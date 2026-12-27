@@ -10,7 +10,7 @@ spring:
         registration:
           my_front:
             client-id: "my_front"
-            client-secret: "123456"
+            client-secret: "${CLIENT_SECRET:123456}"
             provider: my_front
             authorization-grant-type:
               - "authorization_code"
