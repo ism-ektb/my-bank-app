@@ -96,6 +96,7 @@ public class SecurityConfig {
                                 )))
                 .authorizeExchange(exchanges -> exchanges
                         .pathMatchers("/auth/register", "/auth/login", "/login", "/css/**", "/js/**", "/test/**").permitAll()
+                        .pathMatchers("/actuator/**").permitAll()
                         .anyExchange().authenticated()
                 )
                 .logout(logoutSpec -> logoutSpec

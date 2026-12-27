@@ -86,7 +86,7 @@ public class SecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/auth/register", "/auth/login").permitAll()
+                        .requestMatchers("/auth/register", "/auth/login", "/actuator/**").permitAll()
                     //    .requestMatchers("/login/**", "/css/**", "/js/**", "/test/**").permitAll()
                         .anyRequest().authenticated()
                 )

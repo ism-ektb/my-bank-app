@@ -16,7 +16,7 @@ spring:
             authorization-grant-type:
               - "authorization_code"
             client-authentication-method: client_secret_post
-            redirect-uri: "${bank.front_app_out}/login/oauth2/code/{registrationId}"
+            redirect-uri: "https://mylabpro.ru/account/login/oauth2/code/{registrationId}"
             scope:
               - openid
               - write
@@ -37,7 +37,7 @@ bank:
   currency_rate_app: ${CURRENCY_RATE_APP.URL:http://localhost:8082}
   transfer_app: ${TRANSFER_APP.URL:http://localhost:8086}
   server-url: ${SERVER_APP.URL:http://localhost:9000}
-  server-out-url: ${SERVER_APP_OUT.URL::http://localhost:9000}
+  server-out-url: ${SERVER_APP_OUT.URL:http://localhost:9000}
 
 logging:
   level:
