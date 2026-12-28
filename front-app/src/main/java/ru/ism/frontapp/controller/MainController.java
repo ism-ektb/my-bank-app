@@ -100,9 +100,9 @@ public class MainController {
                                 formData.getFirst("birthdate") != null ? LocalDate.parse(formData.getFirst("birthdate")) : null,
                                 formData.getFirst("password")
                         )))
-                .thenReturn("redirect:/account?info=ok")
+                .thenReturn("redirect:/?info=ok")
                 .doOnError(Throwable::printStackTrace)
-                .onErrorReturn("redirect:/account?error=error");
+                .onErrorReturn("redirect:/?error=error");
     }
 
     /**
@@ -119,9 +119,9 @@ public class MainController {
                                 Currency.valueOf(formData.getFirst("currency")),
                                 new BigDecimal("0.00")
                         )))
-                .thenReturn("redirect:/account?info=ok")
+                .thenReturn("redirect:/?info=ok")
                 .doOnError(Throwable::printStackTrace)
-                .onErrorReturn("redirect:/account?error=error");
+                .onErrorReturn("redirect:/?error=error");
     }
 
     /**
@@ -136,9 +136,9 @@ public class MainController {
                 .flatMap(formData ->
                         accountClient.deleteAccount(Currency.valueOf(formData.getFirst("currency_")))
                 )
-                .thenReturn("redirect:/account?info=ok")
+                .thenReturn("redirect:/?info=ok")
                 .doOnError(Throwable::printStackTrace)
-                .onErrorReturn("redirect:/account?error=error");
+                .onErrorReturn("redirect:/?error=error");
     }
 
     /**
@@ -160,9 +160,9 @@ public class MainController {
                         default -> Mono.error(new IllegalArgumentException("Неизвестный тип операции"));
                     };
                 })
-                .thenReturn("redirect:/account?info=ok")
+                .thenReturn("redirect:/?info=ok")
                 .doOnError(Throwable::printStackTrace)
-                .onErrorReturn("redirect:/account?error=error");
+                .onErrorReturn("redirect:/?error=error");
     }
 
     /**
@@ -188,9 +188,9 @@ public class MainController {
                     return convertClient.convertCurrency(new ConvertClient.FrontConvertRequest(targetCurrency, sourceCurrency, amount));
 
                 })
-                .thenReturn("redirect:/account?info=ok")
+                .thenReturn("redirect:/?info=ok")
                 .doOnError(Throwable::printStackTrace)
-                .onErrorReturn("redirect:/account?error=error");
+                .onErrorReturn("redirect:/?error=error");
     }
 
     /**
@@ -211,8 +211,8 @@ public class MainController {
                                 Currency.valueOf(data.getFirst("currency")),
                                 new BigDecimal(data.getFirst("transfer_value"))))
                 )
-                .thenReturn("redirect:/account?info=ok")
-                .onErrorReturn("redirect:/account?error=error");
+                .thenReturn("redirect:/?info=ok")
+                .onErrorReturn("redirect:/?error=error");
     }
 
     private Mono<BigDecimal> getRate(Currency currency) {

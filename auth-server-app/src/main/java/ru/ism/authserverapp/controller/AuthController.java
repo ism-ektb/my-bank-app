@@ -1,6 +1,7 @@
 package ru.ism.authserverapp.controller;
 
 import jakarta.validation.Valid;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -25,14 +26,16 @@ import java.nio.charset.StandardCharsets;
 public class AuthController {
 
     private final AccountClient authClient;
+    private final String accountUrl;
 
     /**
      * Создаёт контроллер аутентификации.
      *
      * @param authClient клиент сервиса аккаунтов
      */
-    public AuthController(AccountClient authClient) {
+    public AuthController(AccountClient authClient, @Value("${bank.front_app_out}") String accountUrl) {
         this.authClient = authClient;
+        this.accountUrl = accountUrl;
     }
 
     /**
@@ -68,9 +71,9 @@ public class AuthController {
         try {
             authClient.register(form);
         } catch (RuntimeException e) {
-            return "redirect:/auth/register?error=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+            return "redirect:/register?error=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
         }
-        return "redirect:/account";
+        return "redirect:" + accountUrl;
     }
 
     /**
