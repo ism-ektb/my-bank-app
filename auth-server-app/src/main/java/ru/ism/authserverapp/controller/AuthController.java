@@ -21,7 +21,7 @@ import java.nio.charset.StandardCharsets;
  * @since 1.0
  */
 @Controller
-@RequestMapping("/auth")
+//@RequestMapping("/auth")
 public class AuthController {
 
     private final AccountClient authClient;

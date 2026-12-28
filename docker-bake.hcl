@@ -22,7 +22,7 @@ target "front" {
 target "server" {
   context = "."
   dockerfile = "./auth-server-app/Dockerfile"
-  tags = ["${IMAGE_PREFIX}/my-bank-auth-server-app:0.1.3"]
+  tags = ["${IMAGE_PREFIX}/my-bank-auth-server-app:0.1.4"]
 }
 
 target "cash" {
