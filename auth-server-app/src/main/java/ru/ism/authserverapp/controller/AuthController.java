@@ -71,7 +71,7 @@ public class AuthController {
         try {
             authClient.register(form);
         } catch (RuntimeException e) {
-            return "redirect:/register?error=" + URLEncoder.encode(e.getMessage(), StandardCharsets.UTF_8);
+            return "redirect:/register?error=" + URLEncoder.encode("ошибка регистрации", StandardCharsets.UTF_8);
         }
         return "redirect:" + accountUrl;
     }

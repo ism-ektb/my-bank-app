@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
+    <link rel='icon' type='image/svg+xml' href='/icon/favicon.svg'>
+    <link rel='apple-touch-icon' href='/icon/apple-touch-icon.png'>
     <meta charset="UTF-8">
     <title>Вход</title>
     <style>
@@ -85,7 +87,7 @@
         <span th:text="${param.success[0]}"></span>
     </div>
 
-    <div th:if="${param.error != null and !#arrays.isEmpty(param.error)}" class="alert alert-error">
+    <div th:if="${param.error != null and !#arrays.isEmpty(param.error)}" class="alert alert-error"> Неверный логин или пароль
         <span th:text="${param.error[0]}"></span>
     </div>
 
