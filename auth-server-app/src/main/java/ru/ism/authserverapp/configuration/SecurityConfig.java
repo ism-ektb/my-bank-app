@@ -65,7 +65,7 @@ public class SecurityConfig {
                 )
                 .exceptionHandling((exceptions) -> exceptions
                         .defaultAuthenticationEntryPointFor(
-                                new LoginUrlAuthenticationEntryPoint("/auth/login"),
+                                new LoginUrlAuthenticationEntryPoint("/login"),
                                 new MediaTypeRequestMatcher(MediaType.TEXT_HTML)
                         )
                 );
@@ -86,12 +86,12 @@ public class SecurityConfig {
             throws Exception {
         http
                 .authorizeHttpRequests((authorize) -> authorize
-                        .requestMatchers("/auth/register", "/auth/login", "/actuator/**").permitAll()
+                        .requestMatchers("/auth/register", "/auth/login", "/actuator/**", "/register", "/login").permitAll()
                     //    .requestMatchers("/login/**", "/css/**", "/js/**", "/test/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(form -> form
-                        .loginPage("/auth/login")
+                        .loginPage("/login")
                         .loginProcessingUrl("/login")
                         .successHandler(new SavedRequestAwareAuthenticationSuccessHandler())
                         .permitAll()

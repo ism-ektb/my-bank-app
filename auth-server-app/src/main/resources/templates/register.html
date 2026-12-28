@@ -97,7 +97,7 @@
         <span th:text="${param.error[0]}"></span>
     </div>
 
-    <form th:action="@{/auth/register}" th:object="${user}" method="post">
+    <form th:action="@{/register}" th:object="${user}" method="post">
         <div class="field">
             <label for="login">Логин</label>
             <input id="login" th:field="*{login}" type="text">
@@ -127,7 +127,7 @@
     </form>
 
     <div class="footer">
-        Уже есть аккаунт? <a th:href="@{/auth/login}">Войти</a>
+        Уже есть аккаунт? <a th:href="@{/login}">Войти</a>
     </div>
 </div>
 </body>
