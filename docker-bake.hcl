@@ -16,7 +16,7 @@ target "account" {
 target "front" {
   context = "."
   dockerfile = "./front-app/Dockerfile"
-  tags = ["${IMAGE_PREFIX}/my-bank-front-app:0.1.7"]
+  tags = ["${IMAGE_PREFIX}/my-bank-front-app:0.1.8"]
 }
 
 target "server" {

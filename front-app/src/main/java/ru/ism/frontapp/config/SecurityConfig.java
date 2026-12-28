@@ -72,7 +72,7 @@ public class SecurityConfig {
                             .put("authLogoutMessage", "Вы успешно вышли из системы"))
                     .then(Mono.defer(() -> {
                         response.setStatusCode(org.springframework.http.HttpStatus.SEE_OTHER);
-                        response.getHeaders().setLocation(URI.create("/"));
+                        response.getHeaders().setLocation(URI.create("/account"));
                         return response.setComplete();
                     }));
         };

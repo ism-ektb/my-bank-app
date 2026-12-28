@@ -37,12 +37,6 @@ public class MainController {
         this.transferClient = transferClient;
     }
 
-    /** Перенаправляет корневой адрес на страницу счетов. */
-    @GetMapping
-    public Mono<String> index() {
-        return Mono.just("redirect:/account");
-    }
-
     /**
      * Подготавливает данные профиля, счетов, других пользователей и курсов для главной страницы.
      *
@@ -51,7 +45,7 @@ public class MainController {
      * @param info признак успешной операции
      * @return реактивный результат с именем шаблона
      */
-    @GetMapping("/account")
+    @GetMapping
     public Mono<String> home(Model model, @RequestParam(required = false, name = "error", defaultValue = "") String error,
                              @RequestParam(required = false, value = "info", defaultValue = "") String info) {
         return accountClient.findOtherUserNames().collectList()
@@ -97,7 +91,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account")
+    @PostMapping("/update")
     public Mono<String> editAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData ->
@@ -117,7 +111,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account/create")
+    @PostMapping("/create")
     public Mono<String> createAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData ->
@@ -136,7 +130,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account/delete")
+    @PostMapping("/delete")
     public Mono<String> deleteAccount(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData ->
@@ -153,7 +147,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account/cash")
+    @PostMapping("/cash")
     public Mono<String> cashOperation(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData -> {
@@ -177,7 +171,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account/convert")
+    @PostMapping("/convert")
     public Mono<String> convertCurrency(ServerWebExchange exchange) {
         return exchange.getFormData()
                 .flatMap(formData -> {
@@ -205,7 +199,7 @@ public class MainController {
      * @param exchange текущий веб-обмен с данными формы
      * @return реактивный результат с адресом перенаправления
      */
-    @PostMapping("/account/transfer")
+    @PostMapping("/transfer")
     public Mono<String> transfer(ServerWebExchange exchange) {
         return exchange.getFormData()
                .filter(formData -> formData.getFirst("transfer_value") != null

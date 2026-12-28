@@ -111,7 +111,7 @@
                 </div>
 
                 <div class="card-body gap-3">
-                    <form method="post" action="/account/delete" class="d-flex align-items-end gap-2">
+                    <form method="post" action="/delete" class="d-flex align-items-end gap-2">
                         <div class="form-group">
                             <label for="currency_">Валюта</label>
                             <select class="form-select" id="currency_" name="currency_" required>
@@ -162,7 +162,7 @@
                     Конвертация валюты
                 </div>
                 <div class="card-body">
-                    <form method="post" action="/account/convert" class="d-flex flex-wrap align-items-end gap-3">
+                    <form method="post" action="/convert" class="d-flex flex-wrap align-items-end gap-3">
                         <div class="form-group">
                             <label for="source_currency">Исходная валюта</label>
                             <select class="form-select" id="source_currency" name="sourceCurrency" required>
@@ -198,7 +198,7 @@
                     Операции с наличными
                 </div>
                 <div class="card-body gap-3">
-                    <form method="post" action="/account/cash">
+                    <form method="post" action="/cash">
                         <div class="form-group">
                             <h6>
                                 <label for="cash_currency">Валюта</label>
@@ -237,7 +237,7 @@
                     Переводы
                 </div>
                 <div class="card-body gap-3">
-                    <form method="post" action="/account/transfer">
+                    <form method="post" action="/transfer">
                         <div class="form-group">
                             <h6>
                                 <label for="to_account">Кому</label>
