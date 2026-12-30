@@ -3,8 +3,9 @@
 
 <head>
     <meta charset="utf-8">
-    <link rel='icon' type='image/svg+xml' href='/icons/favicon.svg'>
-    <link rel='apple-touch-icon' href='/icons/apple-touch-icon.png'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" th:href="@{/icons/favicon.svg}">
+    <link rel="apple-touch-icon" th:href="@{/icons/apple-touch-icon.png}">
     <title>Банк</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
@@ -42,6 +43,23 @@
         }
         .alert-danger { background: #fef2f2; color: #b91c1c; }
         .alert-success { background: #ecfdf5; color: #047857; }
+
+        /* Заголовок «Банк» — крупнее */
+        .hstack h2 .badge.text-bg-info {
+            font-size: 2.75rem;        /* было ~0.75em от h2 */
+            padding: .55em 1em;
+            border-radius: 16px;
+            letter-spacing: .01em;
+            text-shadow: 0 2px 6px rgba(15, 23, 42, .25);
+        }
+
+        /* На телефоне — ещё чуть крупнее, чтобы читалось с руки */
+        @media (max-width: 576px) {
+            .hstack h2 .badge.text-bg-info {
+                font-size: 2rem;
+                padding: .5em .9em;
+            }
+        }
 
         /* Logout button */
         form[action$="/logout"] input[type="submit"] {
@@ -207,6 +225,76 @@
         /* Main heading area */
         .hstack h2 {
             margin: 0;
+        }
+        /* === Мобильная адаптация === */
+        @media (max-width: 576px) {
+            /* Крупнее базовый текст и заголовки */
+            body {
+                font-size: 1rem;
+            }
+            .card-header {
+                font-size: 1.05rem;
+                padding: .9rem 1rem;
+            }
+            .card-body {
+                padding: 1rem;
+            }
+
+            /* Поля и селекты — выше и крупнее для пальца */
+            .form-control,
+            .form-select {
+                font-size: 1rem;          /* чтобы iOS не зумил при фокусе */
+                padding: .75rem .9rem;
+                min-height: 48px;         /* удобная зона нажатия */
+            }
+            .form-select {
+                padding-right: 2.5rem;
+            }
+
+            /* Кнопки — на всю ширину, крупные */
+            .btn {
+                width: 100%;
+                padding: .75rem 1rem;
+                font-size: 1rem;
+                min-height: 48px;
+            }
+
+            /* Формы, где элементы стоят в ряд, — в столбик */
+            form.d-flex {
+                flex-direction: column;
+                align-items: stretch !important;
+            }
+            form.d-flex > .form-group,
+            form.d-flex > .btn {
+                width: 100%;
+            }
+
+            /* В «наличных» две кнопки рядом — пусть будут в столбик с отступом */
+            form[action="/account/cash"] .btn + .btn {
+                margin-top: .5rem;
+            }
+
+            /* Курсы валют — плитки на всю ширину */
+            .d-flex.flex-wrap.gap-3 > .border.rounded {
+                width: 100%;
+            }
+
+            /* Отступы контейнера чуть меньше, чтобы больше места контенту */
+            .container.p-2 {
+                padding-left: .75rem !important;
+                padding-right: .75rem !important;
+            }
+
+            /* Логаут-кнопка не растягивается на всю ширину */
+            form[action$="/logout"] input[type="submit"] {
+                width: auto;
+            }
+
+            /* Список счетов — комфортные строки */
+            ul li {
+                padding: .75rem .9rem;
+                font-size: 1rem;
+            }
         }
     </style>
 </head>
