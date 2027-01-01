@@ -2,6 +2,7 @@ package ru.ism.frontapp.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -27,7 +28,11 @@ import java.net.URI;
 public class SecurityConfig {
 
     @Bean
-    public SecurityWebFilterChain securityWebFilterChain(ServerHttpSecurity http) {
+    public SecurityWebFilterChain securityWebFilterChain(
+            ServerHttpSecurity http,
+            @Value("${bank.front_app_out}") String baseUrl) {
+        URI accountUri = URI.create(baseUrl);
+       //         .resolve("/account");
         XorServerCsrfTokenRequestAttributeHandler xorHandler = new XorServerCsrfTokenRequestAttributeHandler();
         xorHandler.setTokenFromMultipartDataEnabled(true);
 
@@ -41,7 +46,7 @@ public class SecurityConfig {
                     })
                     .then(Mono.defer(() -> {
                         exchange.getResponse().setStatusCode(org.springframework.http.HttpStatus.SEE_OTHER);
-                        exchange.getResponse().getHeaders().setLocation(URI.create("/account"));
+                        exchange.getResponse().getHeaders().setLocation(accountUri);
                         return exchange.getResponse().setComplete();
                     }));
         };
@@ -72,7 +77,7 @@ public class SecurityConfig {
                             .put("authLogoutMessage", "Вы успешно вышли из системы"))
                     .then(Mono.defer(() -> {
                         response.setStatusCode(org.springframework.http.HttpStatus.SEE_OTHER);
-                        response.getHeaders().setLocation(URI.create("/account"));
+                        response.getHeaders().setLocation(accountUri);
                         return response.setComplete();
                     }));
         };
